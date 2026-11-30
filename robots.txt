@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yasharb0101-creator.github.io/yashar-site1/sitemap.xml
