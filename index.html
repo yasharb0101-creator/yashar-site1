@@ -173,18 +173,39 @@ async function yasharSend(){
 const input=document.getElementById('yashar-input');
 const box=document.getElementById('yashar-messages');
 const message=input.value.trim();
+
 if(!message)return;
 
-box.innerHTML+="<p><b>شما:</b> "+message+"</p>";
-input.value="";
+const user=document.createElement('p');
+user.textContent='شما: '+message;
+box.appendChild(user);
+
+input.value='';
+
+const loading=document.createElement('p');
+loading.textContent='مدیر هوشمند در حال پاسخگویی...';
+box.appendChild(loading);
 
 try{
-const r=await fetch("https://yashar-ai-manager.yasharb0101.workers.dev/chat",{
-method:"POST",
-headers:{"Content-Type":"application/json"},
+const response=await fetch(
+'https://yashar-ai-manager.yasharb0101.workers.dev/chat',
+{
+method:'POST',
+headers:{'Content-Type':'application/json'},
 body:JSON.stringify({message:message})
-});
-const data=await r.json();
-const answer=data.reply||data.answer||data.response||data.message||JSON.stringify(data);
-box.innerHTML+="<p><b>مدیر هو</body>
+}
+);
+
+const data=await response.json();
+
+loading.textContent='مدیر هوشمند: '+
+(data.reply||data.answer||data.response||data.message||JSON.stringify(data));
+
+}catch(error){
+loading.textContent='خطا در اتصال به سرور';
+}
+
+box.scrollTop=box.scrollHeight;
+}
+</script></body>
 </html>
