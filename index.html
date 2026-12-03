@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ج<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head><link rel="icon" type="image/png" href="/yashar-favicon.png">
 <meta charset="UTF-8">
@@ -151,5 +151,40 @@ footer strong{color:#fff}
 </main>
 <footer><div class="container">© تمامی حقوق برای <strong>یاشار برقی</strong> محفوظ است | خریدار ضایعات تهران ۰۲۱</div></footer>
 <a class="float-call" href="tel:09199654636">☎ تماس فوری</a>
-</body>
+<div id="yashar-chat" style="position:fixed;bottom:20px;right:15px;z-index:99999;font-family:Tahoma">
+<button onclick="document.getElementById('yashar-box').style.display='block'"
+style="background:#111;color:#fff;padding:15px 22px;border-radius:30px;border:2px solid #d4af37">
+🤖 گفت‌وگو با مدیر هوشمند
+</button>
+
+<div id="yashar-box" style="display:none;background:white;width:300px;padding:15px;border-radius:15px;box-shadow:0 0 15px #777;margin-top:8px">
+<h3>مدیر هوشمند یاشار</h3>
+<div id="yashar-messages" style="height:250px;overflow:auto;font-size:13px"></div>
+<input id="yashar-input" placeholder="پیامت رو بنویس..."
+style="width:95%;padding:10px;margin-top:10px">
+<button onclick="yasharSend()" style="padding:10px;margin-top:8px">
+ارسال پیام
+</button>
+</div>
+</div>
+
+<script>
+async function yasharSend(){
+const input=document.getElementById('yashar-input');
+const box=document.getElementById('yashar-messages');
+const message=input.value.trim();
+if(!message)return;
+
+box.innerHTML+="<p><b>شما:</b> "+message+"</p>";
+input.value="";
+
+try{
+const r=await fetch("https://yashar-ai-manager.yasharb0101.workers.dev/chat",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({message:message})
+});
+const data=await r.json();
+const answer=data.reply||data.answer||data.response||data.message||JSON.stringify(data);
+box.innerHTML+="<p><b>مدیر هو</body>
 </html>
