@@ -23,7 +23,62 @@
  "areaServed":{"@type":"City","name":"تهران"},
  "sameAs":["https://www.instagram.com/Yasharb75/"]
 }
-</script>
+</script><script>
+async function yasharSend(){
+  const input = document.getElementById('yashar-input');
+  const box = document.getElementById('yashar-messages');
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  let adminKey = sessionStorage.getItem('yashar_admin_key');
+
+  if (!adminKey) {
+    adminKey = prompt('رمز مدیریت ربات را وارد کنید:');
+    if (!adminKey) return;
+    sessionStorage.setItem('yashar_admin_key', adminKey);
+  }
+
+  const user = document.createElement('p');
+  user.textContent = 'شما: ' + message;
+  box.appendChild(user);
+  input.value = '';
+
+  const loading = document.createElement('p');
+  loading.textContent = 'مدیر هوشمند در حال پاسخگویی...';
+  box.appendChild(loading);
+
+  try {
+    const response = await fetch(
+      'https://yashar-ai-manager.yasharb0101.workers.dev/chat',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Admin-Key': adminKey
+        },
+        body: JSON.stringify({message})
+      }
+    );
+
+    const data = await response.json();
+
+    if (response.status === 401) {
+      sessionStorage.removeItem('yashar_admin_key');
+      loading.textContent = 'رمز مدیریت اشتباه است. دوباره پیام بده.';
+      return;
+    }
+
+    loading.textContent = 'مدیر هوشمند: ' +
+      (data.reply || data.message || JSON.stringify(data));
+
+  } catch (error) {
+    loading.textContent = 'خطا در اتصال به سرور';
+  }
+
+  box.scrollTop = box.scrollHeight;
+}
+       </script>
 <style>
 :root{--blue:#1268a8;--green:#07866f;--green2:#10a889;--ink:#172b3a;--muted:#60717d;--bg:#f4f8fa;--white:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
