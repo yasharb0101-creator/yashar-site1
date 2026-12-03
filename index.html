@@ -1,17 +1,25 @@
-ج<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
-<head><link rel="icon" type="image/png" href="/yashar-favicon.png">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" type="image/png" href="/yashar-favicon.png">
+
 <title>خریدار ضایعات تهران | یاشار برقی</title>
+
 <meta name="description" content="خریدار ضایعات آهن، مس، برنج، آلومینیوم، استیل و ضایعات برقی در تهران. تماس مستقیم با یاشار برقی برای هماهنگی خرید و جمع‌آوری.">
+
 <meta name="keywords" content="خریدار ضایعات تهران, خرید ضایعات آهن, خرید مس تهران, خرید برنج, خرید آلومینیوم, خرید استیل">
+
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://zayattehran021.ir/">
 <meta name="theme-color" content="#087f70">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <script type="application/ld+json">
 {
  "@context":"https://schema.org",
@@ -23,244 +31,811 @@
  "areaServed":{"@type":"City","name":"تهران"},
  "sameAs":["https://www.instagram.com/Yasharb75/"]
 }
-</script><script>
-async function yasharSend(){
-  const input = document.getElementById('yashar-input');
-  const box = document.getElementById('yashar-messages');
-  const message = input.value.trim();
+</script>
 
-  if (!message) return;
-
-  let adminKey = sessionStorage.getItem('yashar_admin_key');
-
-  if (!adminKey) {
-    adminKey = prompt('رمز مدیریت ربات را وارد کنید:');
-    if (!adminKey) return;
-    sessionStorage.setItem('yashar_admin_key', adminKey);
-  }
-
-  const user = document.createElement('p');
-  user.textContent = 'شما: ' + message;
-  box.appendChild(user);
-  input.value = '';
-
-  const loading = document.createElement('p');
-  loading.textContent = 'مدیر هوشمند در حال پاسخگویی...';
-  box.appendChild(loading);
-
-  try {
-    const response = await fetch(
-      'https://yashar-ai-manager.yasharb0101.workers.dev/chat',
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Admin-Key': adminKey
-        },
-        body: JSON.stringify({message})
-      }
-    );
-
-    const data = await response.json();
-
-    if (response.status === 401) {
-      sessionStorage.removeItem('yashar_admin_key');
-      loading.textContent = 'رمز مدیریت اشتباه است. دوباره پیام بده.';
-      return;
-    }
-
-    loading.textContent = 'مدیر هوشمند: ' +
-      (data.reply || data.message || JSON.stringify(data));
-
-  } catch (error) {
-    loading.textContent = 'خطا در اتصال به سرور';
-  }
-
-  box.scrollTop = box.scrollHeight;
-}
-       </script>
 <style>
-:root{--blue:#1268a8;--green:#07866f;--green2:#10a889;--ink:#172b3a;--muted:#60717d;--bg:#f4f8fa;--white:#fff}
-*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--blue:#1268a8;
+--green:#07866f;
+--green2:#10a889;
+--ink:#172b3a;
+--muted:#60717d;
+--bg:#f4f8fa;
+--white:#fff
+}
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0
+}
+
 html{scroll-behavior:smooth}
-body{font-family:"Vazirmatn",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9}
+
+body{
+font-family:"Vazirmatn",Tahoma,sans-serif;
+background:var(--bg);
+color:var(--ink);
+line-height:1.9
+}
+
 a{text-decoration:none;color:inherit}
-.container{width:min(1120px,92%);margin:auto}
-header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 18px #18394b12}
-.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.logo{font-size:21px;font-weight:900;color:var(--green)}
+
+.container{
+width:min(1120px,92%);
+margin:auto
+}
+
+header{
+background:#fff;
+position:sticky;
+top:0;
+z-index:20;
+box-shadow:0 3px 18px #18394b12
+}
+
+.nav{
+min-height:76px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:18px
+}
+
+.logo{
+font-size:21px;
+font-weight:900;
+color:var(--green)
+}
+
 .logo span{color:var(--blue)}
-.navlinks{display:flex;gap:24px;font-size:14px;font-weight:600;color:#405461}
+
+.navlinks{
+display:flex;
+gap:24px;
+font-size:14px;
+font-weight:600;
+color:#405461
+}
+
 .navlinks a:hover{color:var(--green)}
-.top-call{background:var(--green);color:white;padding:9px 17px;border-radius:10px;font-weight:800;direction:ltr;white-space:nowrap}
-.hero{background:linear-gradient(110deg,#0c6d91ed,#087b69e8),url("https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1800&q=85") center/cover;color:#fff;padding:82px 0 76px}
-.hero-inner{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:38px}
-.eyebrow{display:inline-block;background:#ffffff20;border:1px solid #ffffff70;border-radius:30px;padding:4px 15px;font-size:13px;margin-bottom:16px}
-h1{font-size:clamp(29px,4.7vw,48px);line-height:1.55;font-weight:900}
-.hero p{font-size:16px;color:#e9f7f5;margin:16px 0 25px;max-width:620px}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 21px;border-radius:10px;font-weight:800}
-.btn-white{background:#fff;color:var(--green)}
-.btn-glass{border:1px solid #ffffffa8;color:#fff;background:#ffffff12}
-.contact-box{background:#fff;color:var(--ink);padding:23px;border-radius:18px;box-shadow:0 15px 40px #063c4b35}
-.contact-title{font-size:19px;font-weight:900;margin-bottom:5px}
-.contact-sub{font-size:13px;color:var(--muted);margin-bottom:13px}
-.person{display:flex;align-items:center;gap:10px;margin:12px 0 16px}
-.avatar{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#e4f5f0;color:var(--green);font-weight:900;font-size:20px}
-.person strong{display:block;font-size:16px}
+
+.top-call{
+background:var(--green);
+color:white;
+padding:9px 17px;
+border-radius:10px;
+font-weight:800;
+direction:ltr;
+white-space:nowrap
+}
+
+.hero{
+background:
+linear-gradient(110deg,#0c6d91ed,#087b69e8),
+url("https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1800&q=85")
+center/cover;
+color:#fff;
+padding:82px 0 76px
+}
+
+.hero-inner{
+display:grid;
+grid-template-columns:1.15fr .85fr;
+align-items:center;
+gap:38px
+}
+
+.eyebrow{
+display:inline-block;
+background:#ffffff20;
+border:1px solid #ffffff70;
+border-radius:30px;
+padding:4px 15px;
+font-size:13px;
+margin-bottom:16px
+}
+
+h1{
+font-size:clamp(29px,4.7vw,48px);
+line-height:1.55;
+font-weight:900
+}
+
+.hero p{
+font-size:16px;
+color:#e9f7f5;
+margin:16px 0 25px;
+max-width:620px
+}
+
+.actions{
+display:flex;
+gap:12px;
+flex-wrap:wrap
+}
+
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:12px 21px;
+border-radius:10px;
+font-weight:800
+}
+
+.btn-white{
+background:#fff;
+color:var(--green)
+}
+
+.btn-glass{
+border:1px solid #ffffffa8;
+color:#fff;
+background:#ffffff12
+}
+
+.contact-box{
+background:#fff;
+color:var(--ink);
+padding:23px;
+border-radius:18px;
+box-shadow:0 15px 40px #063c4b35
+}
+
+.contact-title{
+font-size:19px;
+font-weight:900;
+margin-bottom:5px
+}
+
+.contact-sub{
+font-size:13px;
+color:var(--muted);
+margin-bottom:13px
+}
+
+.person{
+display:flex;
+align-items:center;
+gap:10px;
+margin:12px 0 16px
+}
+
+.avatar{
+width:43px;
+height:43px;
+border-radius:50%;
+display:grid;
+place-items:center;
+background:#e4f5f0;
+color:var(--green);
+font-weight:900;
+font-size:20px
+}
+
+.person strong{
+display:block;
+font-size:16px
+}
+
 .person small{color:var(--muted)}
-.phone{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #e4edf0;padding:11px 12px;border-radius:10px;margin-top:9px}
-.phone span{font-size:13px;color:var(--muted)}
-.phone a{font-size:18px;font-weight:900;color:var(--blue);direction:ltr}
-.phone.primary{border-color:#b9e8d9;background:#f3fcf8}
+
+.phone{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+border:1px solid #e4edf0;
+padding:11px 12px;
+border-radius:10px;
+margin-top:9px
+}
+
+.phone span{
+font-size:13px;
+color:var(--muted)
+}
+
+.phone a{
+font-size:18px;
+font-weight:900;
+color:var(--blue);
+direction:ltr
+}
+
+.phone.primary{
+border-color:#b9e8d9;
+background:#f3fcf8
+}
+
 .section{padding:65px 0}
-.section-head{text-align:center;margin-bottom:30px}
-.section-head h2{font-size:clamp(24px,3vw,34px);font-weight:900;color:#17384b}
-.section-head p{color:var(--muted);margin-top:7px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 7px 25px #163b4b0d;border:1px solid #e9f0f2;transition:.2s}
-.card:hover{transform:translateY(-4px);box-shadow:0 13px 30px #163b4b16}
-.card img{width:100%;height:190px;object-fit:cover;display:block;background:#dce7e9}
+
+.section-head{
+text-align:center;
+margin-bottom:30px
+}
+
+.section-head h2{
+font-size:clamp(24px,3vw,34px);
+font-weight:900;
+color:#17384b
+}
+
+.section-head p{
+color:var(--muted);
+margin-top:7px
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px
+}
+
+.card{
+background:#fff;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 7px 25px #163b4b0d;
+border:1px solid #e9f0f2;
+transition:.2s
+}
+
+.card:hover{
+transform:translateY(-4px);
+box-shadow:0 13px 30px #163b4b16
+}
+
+.card img{
+width:100%;
+height:190px;
+object-fit:cover;
+display:block;
+background:#dce7e9
+}
+
 .card-body{padding:16px 18px 19px}
-.card h3{font-size:19px;color:var(--green);margin-bottom:4px}
-.card p{font-size:13px;color:var(--muted)}
-.card-link{display:inline-block;color:var(--blue);font-size:13px;font-weight:800;margin-top:11px}
+
+.card h3{
+font-size:19px;
+color:var(--green);
+margin-bottom:4px
+}
+
+.card p{
+font-size:13px;
+color:var(--muted)
+}
+
+.card-link{
+display:inline-block;
+color:var(--blue);
+font-size:13px;
+font-weight:800;
+margin-top:11px
+}
+
 .about{background:#eaf4f5}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
-.about h2{font-size:29px;font-weight:900;margin-bottom:12px}
+
+.about-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+align-items:center
+}
+
+.about h2{
+font-size:29px;
+font-weight:900;
+margin-bottom:12px
+}
+
 .about p{color:#536873}
-.points{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-.point{background:#fff;border-radius:11px;padding:12px;font-weight:700;color:#245064;font-size:14px}
-.about-photo{width:100%;height:310px;object-fit:cover;border-radius:18px}
-.contact-section{background:linear-gradient(120deg,#1268a8,#07866f);color:#fff;text-align:center;padding:52px 0}
-.contact-section h2{font-size:29px;font-weight:900}
-.contact-section p{color:#e8f7f5;margin:8px 0 20px}
-.contact-numbers{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
-.contact-numbers a{background:#fff;color:var(--green);padding:10px 20px;border-radius:10px;font-weight:900;direction:ltr}
-footer{background:#153344;color:#d9e8ed;padding:23px 0;text-align:center;font-size:13px}
+
+.points{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:18px
+}
+
+.point{
+background:#fff;
+border-radius:11px;
+padding:12px;
+font-weight:700;
+color:#245064;
+font-size:14px
+}
+
+.about-photo{
+width:100%;
+height:310px;
+object-fit:cover;
+border-radius:18px
+}
+
+.contact-section{
+background:linear-gradient(120deg,#1268a8,#07866f);
+color:#fff;
+text-align:center;
+padding:52px 0
+}
+
+.contact-section h2{
+font-size:29px;
+font-weight:900
+}
+
+.contact-section p{
+color:#e8f7f5;
+margin:8px 0 20px
+}
+
+.contact-numbers{
+display:flex;
+justify-content:center;
+gap:13px;
+flex-wrap:wrap
+}
+
+.contact-numbers a{
+background:#fff;
+color:var(--green);
+padding:10px 20px;
+border-radius:10px;
+font-weight:900;
+direction:ltr
+}
+
+footer{
+background:#153344;
+color:#d9e8ed;
+padding:23px 0;
+text-align:center;
+font-size:13px
+}
+
 footer strong{color:#fff}
-.float-call{position:fixed;bottom:18px;left:18px;background:var(--green);color:#fff;padding:12px 17px;border-radius:40px;box-shadow:0 5px 20px #0003;font-weight:900;z-index:30}
-@media(max-width:800px){.hero-inner,.about-grid{grid-template-columns:1fr}.hero{padding:55px 0}.cards{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}.nav{min-height:66px}.top-call{font-size:13px;padding:8px 11px}.about-photo{height:240px}}
-@media(max-width:520px){.cards{grid-template-columns:1fr}.card img{height:210px}.hero h1{font-size:29px}.contact-box{padding:18px}.phone a{font-size:16px}.section{padding:48px 0}.points{grid-template-columns:1fr 1fr}}
+
+.float-call{
+position:fixed;
+bottom:18px;
+left:18px;
+background:var(--green);
+color:#fff;
+padding:12px 17px;
+border-radius:40px;
+box-shadow:0 5px 20px #0003;
+font-weight:900;
+z-index:30
+}
+
+@media(max-width:800px){
+.hero-inner,.about-grid{grid-template-columns:1fr}
+.hero{padding:55px 0}
+.cards{grid-template-columns:repeat(2,1fr)}
+.navlinks{display:none}
+.nav{min-height:66px}
+.top-call{font-size:13px;padding:8px 11px}
+.about-photo{height:240px}
+}
+
+@media(max-width:520px){
+.cards{grid-template-columns:1fr}
+.card img{height:210px}
+.hero h1{font-size:29px}
+.contact-box{padding:18px}
+.phone a{font-size:16px}
+.section{padding:48px 0}
+.points{grid-template-columns:1fr 1fr}
+}
+
+/* Chat */
+#yashar-chat{
+position:fixed;
+bottom:20px;
+right:15px;
+z-index:99999;
+font-family:Tahoma,sans-serif
+}
+
+#yashar-chat-button{
+background:#111;
+color:#fff;
+padding:15px 22px;
+border-radius:30px;
+border:2px solid #d4af37;
+cursor:pointer
+}
+
+#yashar-box{
+display:none;
+background:white;
+width:min(340px,90vw);
+padding:15px;
+border-radius:15px;
+box-shadow:0 0 15px #777;
+margin-top:8px
+}
+
+#yashar-messages{
+height:250px;
+overflow:auto;
+font-size:13px;
+padding:8px
+}
+
+#yashar-input{
+width:100%;
+padding:11px;
+margin-top:10px;
+border:1px solid #ddd;
+border-radius:8px;
+font-family:Tahoma
+}
+
+#yashar-send{
+padding:10px 18px;
+margin-top:8px;
+background:var(--green);
+color:white;
+border:0;
+border-radius:8px;
+cursor:pointer
+}
+
+.chat-message{
+padding:8px;
+margin:7px 0;
+border-radius:8px;
+background:#f2f6f7;
+overflow-wrap:anywhere
+}
+
+.chat-error{
+background:#fff0f0;
+color:#a22
+}
 </style>
 </head>
+
 <body>
+
 <header>
- <div class="container nav">
-  <a class="logo" href="#home">ضایعات تهران <span>۰۲۱</span></a>
-  <nav class="navlinks"><a href="#materials">انواع ضایعات</a><a href="#about">درباره ما</a><a href="#contact">تماس با ما</a></nav>
-  <a class="top-call" href="tel:09199654636">تماس: 09199654636</a>
- </div>
+<div class="container nav">
+<a class="logo" href="#home">ضایعات تهران <span>۰۲۱</span></a>
+
+<nav class="navlinks">
+<a href="#materials">انواع ضایعات</a>
+<a href="#about">درباره ما</a>
+<a href="#contact">تماس با ما</a>
+</nav>
+
+<a class="top-call" href="tel:09199654636">تماس: 09199654636</a>
+</div>
 </header>
 
 <main>
+
 <section class="hero" id="home">
- <div class="container hero-inner">
-  <div>
-   <span class="eyebrow">خریدار انواع ضایعات فلزی در تهران</span>
-   <h1>خرید ضایعات آهن، مس، برنج و آلومینیوم <br><span style="color:#c8fff0">با هماهنگی سریع در تهران</span></h1>
-   <p>برای فروش ضایعات خود تماس بگیرید. نوع و مقدار بار را اعلام کنید تا برای هماهنگی خرید و جمع‌آوری در تهران با شما تماس بگیریم.</p>
-   <div class="actions">
-    <a class="btn btn-white" href="tel:09199654636">☎ تماس مستقیم</a>
-    <a class="btn btn-glass" href="https://wa.me/989199654636">پیام در واتساپ</a>
-   </div>
-  </div>
-  <aside class="contact-box">
-   <div class="contact-title">ارتباط مستقیم با خریدار</div>
-   <div class="contact-sub">برای استعلام و هماهنگی فروش ضایعات</div>
-   <div class="person"><div class="avatar">ی</div><div><strong>یاشار برقی</strong><small>خریدار ضایعات تهران</small></div></div>
-   <div class="phone primary"><span>شماره تماس اول</span><a href="tel:09199654636">09199654636</a></div>
-   <div class="phone"><span>شماره تماس دوم</span><a href="tel:09013333880">09013333880</a></div>
-  </aside>
- </div>
+<div class="container hero-inner">
+
+<div>
+<span class="eyebrow">خریدار انواع ضایعات فلزی در تهران</span>
+
+<h1>
+خرید ضایعات آهن، مس، برنج و آلومینیوم
+<br>
+<span style="color:#c8fff0">با هماهنگی سریع در تهران</span>
+</h1>
+
+<p>
+برای فروش ضایعات خود تماس بگیرید. نوع و مقدار بار را اعلام کنید تا برای هماهنگی خرید و جمع‌آوری در تهران با شما تماس بگیریم.
+</p>
+
+<div class="actions">
+<a class="btn btn-white" href="tel:09199654636">☎ تماس مستقیم</a>
+<a class="btn btn-glass" href="https://wa.me/989199654636">پیام در واتساپ</a>
+</div>
+</div>
+
+<aside class="contact-box">
+<div class="contact-title">ارتباط مستقیم با خریدار</div>
+<div class="contact-sub">برای استعلام و هماهنگی فروش ضایعات</div>
+
+<div class="person">
+<div class="avatar">ی</div>
+<div>
+<strong>یاشار برقی</strong>
+<small>خریدار ضایعات تهران</small>
+</div>
+</div>
+
+<div class="phone primary">
+<span>شماره تماس اول</span>
+<a href="tel:09199654636">09199654636</a>
+</div>
+
+<div class="phone">
+<span>شماره تماس دوم</span>
+<a href="tel:09013333880">09013333880</a>
+</div>
+</aside>
+
+</div>
 </section>
 
 <section class="section" id="materials">
- <div class="container">
-  <div class="section-head"><h2>چه ضایعاتی خریداری می‌کنیم؟</h2><p>برای هر نوع بار، تصویر و توضیح جداگانه قرار داده شده است.</p></div>
-  <div class="cards">
-   <article class="card"><img loading="lazy" src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80" alt="ضایعات آهن و قراضه فلزی"><div class="card-body"><h3>ضایعات آهن</h3><p>خرید آهن‌آلات، تیرآهن، میلگرد، ورق و قراضه آهن.</p><a class="card-link" href="tel:09199654636">برای فروش تماس بگیرید ←</a></div></article>
-   <article class="card"><img loading="lazy" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80" alt="فلز مس"><div class="card-body"><h3>ضایعات مس</h3><p>خرید مس، سیم و کابل مسی و قطعات مسی.</p><a class="card-link" href="tel:09199654636">برای فروش تماس بگیرید ←</a></div></article>
-   <article class="card"><img loading="lazy" src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=900&q=80" alt="ضایعات برنج"><div class="card-body"><h3>ضایعات برنج</h3><p>خرید شیرآلات، اتصالات و قطعات برنجی.</p><a class="card-link" href="tel:09199654636">برای فروش تماس بگیرید ←</a></div></article>
-   <article class="card"><img loading="lazy" src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=900&q=80" alt="ضایعات آلومینیوم"><div class="card-body"><h3>ضایعات آلومینیوم</h3><p>خرید پروفیل، پنجره، قوطی و قطعات آلومینیومی.</p><a class="card-link" href="tel:09199654636">برای فروش تماس بگیرید ←</a></div></article>
-   <article class="card"><img loading="lazy" src="https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=900&q=80" alt="ضایعات استیل"><div class="card-body"><h3>ضایعات استیل</h3><p>خرید ورق، لوله، مخزن و قطعات استیل.</p><a class="card-link" href="tel:09199654636">برای فروش تماس بگیرید ←</a></div></article>
-   <article class="card"><img loading="lazy" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80" alt="ضایعات برقی و تجهیزات"><div class="card-body"><h3>ضایعات برقی</h3><p>خرید تجهیزات و قطعات برقی و الکترونیکی ضایعاتی.</p><a class="card-link" href="tel:09199654636">برای فروش تماس بگیرید ←</a></div></article>
-  </div>
- </div>
+<div class="container">
+
+<div class="section-head">
+<h2>چه ضایعاتی خریداری می‌کنیم؟</h2>
+<p>برای هر نوع بار، تصویر و توضیح جداگانه قرار داده شده است.</p>
+</div>
+
+<div class="cards">
+
+<article class="card">
+<img loading="lazy" src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80" alt="ضایعات آهن و قراضه فلزی">
+<div class="card-body">
+<h3>ضایعات آهن</h3>
+<p>خرید آهن‌آلات، تیرآهن، میلگرد، ورق و قراضه آهن.</p>
+<a class="card-link" href="tel:09199654636">برای فروش تماس بگیرید ←</a>
+</div>
+</article>
+
+<article class="card">
+<img loading="lazy" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80" alt="فلز مس">
+<div class="card-body">
+<h3>ضایعات مس</h3>
+<p>خرید مس، سیم و کابل مسی و قطعات مسی.</p>
+<a class="card-link" href="tel:09199654636">برای فروش تماس بگیرید ←</a>
+</div>
+</article>
+
+<article class="card">
+<img loading="lazy" src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=900&q=80" alt="ضایعات برنج">
+<div class="card-body">
+<h3>ضایعات برنج</h3>
+<p>خرید شیرآلات، اتصالات و قطعات برنجی.</p>
+<a class="card-link" href="tel:09199654636">برای فروش تماس بگیرید ←</a>
+</div>
+</article>
+
+<article class="card">
+<img loading="lazy" src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=900&q=80" alt="ضایعات آلومینیوم">
+<div class="card-body">
+<h3>ضایعات آلومینیوم</h3>
+<p>خرید پروفیل، پنجره، قوطی و قطعات آلومینیومی.</p>
+<a class="card-link" href="tel:09199654636">برای فروش تماس بگیرید ←</a>
+</div>
+</article>
+
+<article class="card">
+<img loading="lazy" src="https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=900&q=80" alt="ضایعات استیل">
+<div class="card-body">
+<h3>ضایعات استیل</h3>
+<p>خرید ورق، لوله، مخزن و قطعات استیل.</p>
+<a class="card-link" href="tel:09199654636">برای فروش تماس بگیرید ←</a>
+</div>
+</article>
+
+<article class="card">
+<img loading="lazy" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80" alt="ضایعات برقی و تجهیزات">
+<div class="card-body">
+<h3>ضایعات برقی</h3>
+<p>خرید تجهیزات و قطعات برقی و الکترونیکی ضایعاتی.</p>
+<a class="card-link" href="tel:09199654636">برای فروش تماس بگیرید ←</a>
+</div>
+</article>
+
+</div>
+</div>
 </section>
 
 <section class="section about" id="about">
- <div class="container about-grid">
-  <div><h2>خریدار ضایعات در تهران</h2><p>یاشار برقی، خریدار انواع ضایعات فلزی در تهران. برای اعلام نوع ضایعات، مقدار بار و هماهنگی بازدید یا جمع‌آوری، مستقیم تماس بگیرید.</p>
-   <div class="points"><div class="point">✓ پاسخ‌گویی مستقیم</div><div class="point">✓ خرید انواع فلزات</div><div class="point">✓ هماهنگی در تهران</div><div class="point">✓ تماس و واتساپ</div></div>
-  </div>
-  <img class="about-photo" loading="lazy" src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1100&q=85" alt="فلزات و ضایعات قابل بازیافت">
- </div>
+<div class="container about-grid">
+
+<div>
+<h2>خریدار ضایعات در تهران</h2>
+
+<p>
+یاشار برقی، خریدار انواع ضایعات فلزی در تهران. برای اعلام نوع ضایعات، مقدار بار و هماهنگی بازدید یا جمع‌آوری، مستقیم تماس بگیرید.
+</p>
+
+<div class="points">
+<div class="point">✓ پاسخ‌گویی مستقیم</div>
+<div class="point">✓ خرید انواع فلزات</div>
+<div class="point">✓ هماهنگی در تهران</div>
+<div class="point">✓ تماس و واتساپ</div>
+</div>
+</div>
+
+<img class="about-photo" loading="lazy" src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1100&q=85" alt="فلزات و ضایعات قابل بازیافت">
+
+</div>
 </section>
 
 <section class="contact-section" id="contact">
- <div class="container"><h2>برای فروش ضایعات تماس بگیرید</h2><p>یاشار برقی | خریدار ضایعات تهران</p>
-  <div class="contact-numbers"><a href="tel:09199654636">09199654636</a><a href="tel:09013333880">09013333880</a></div>
- </div>
+<div class="container">
+<h2>برای فروش ضایعات تماس بگیرید</h2>
+<p>یاشار برقی | خریدار ضایعات تهران</p>
+
+<div class="contact-numbers">
+<a href="tel:09199654636">09199654636</a>
+<a href="tel:09013333880">09013333880</a>
+</div>
+</div>
 </section>
+
 </main>
-<footer><div class="container">© تمامی حقوق برای <strong>یاشار برقی</strong> محفوظ است | خریدار ضایعات تهران ۰۲۱</div></footer>
+
+<footer>
+<div class="container">
+© تمامی حقوق برای <strong>یاشار برقی</strong> محفوظ است | خریدار ضایعات تهران ۰۲۱
+</div>
+</footer>
+
 <a class="float-call" href="tel:09199654636">☎ تماس فوری</a>
-<div id="yashar-chat" style="position:fixed;bottom:20px;right:15px;z-index:99999;font-family:Tahoma">
-<button onclick="document.getElementById('yashar-box').style.display='block'"
-style="background:#111;color:#fff;padding:15px 22px;border-radius:30px;border:2px solid #d4af37">
+
+<div id="yashar-chat">
+
+<button id="yashar-chat-button" type="button">
 🤖 گفت‌وگو با مدیر هوشمند
 </button>
 
-<div id="yashar-box" style="display:none;background:white;width:300px;padding:15px;border-radius:15px;box-shadow:0 0 15px #777;margin-top:8px">
+<div id="yashar-box">
+
 <h3>مدیر هوشمند یاشار</h3>
-<div id="yashar-messages" style="height:250px;overflow:auto;font-size:13px"></div>
-<input id="yashar-input" placeholder="پیامت رو بنویس..."
-style="width:95%;padding:10px;margin-top:10px">
-<button onclick="yasharSend()" style="padding:10px;margin-top:8px">
+
+<div id="yashar-messages"></div>
+
+<input
+id="yashar-input"
+type="text"
+placeholder="پیامت رو بنویس..."
+autocomplete="off"
+>
+
+<button id="yashar-send" type="button">
 ارسال پیام
 </button>
+
 </div>
 </div>
 
 <script>
-async function yasharSend(){
-const input=document.getElementById('yashar-input');
-const box=document.getElementById('yashar-messages');
-const message=input.value.trim();
+const YASHAR_WORKER =
+"https://yashar-ai-manager.yasharb0101.workers.dev";
 
-if(!message)return;
+const chatButton = document.getElementById("yashar-chat-button");
+const chatBox = document.getElementById("yashar-box");
+const chatMessages = document.getElementById("yashar-messages");
+const chatInput = document.getElementById("yashar-input");
+const sendButton = document.getElementById("yashar-send");
 
-const user=document.createElement('p');
-user.textContent='شما: '+message;
-box.appendChild(user);
+chatButton.addEventListener("click", () => {
+  chatBox.style.display =
+    chatBox.style.display === "block" ? "none" : "block";
+});
 
-input.value='';
-
-const loading=document.createElement('p');
-loading.textContent='مدیر هوشمند در حال پاسخگویی...';
-box.appendChild(loading);
-
-try{
-const response=await fetch(
-'https://yashar-ai-manager.yasharb0101.workers.dev/chat',
-{
-method:'POST',
-headers:{'Content-Type':'application/json'},
-body:JSON.stringify({message:message})
-}
-);
-
-const data=await response.json();
-
-loading.textContent='مدیر هوشمند: '+
-(data.reply||data.answer||data.response||data.message||JSON.stringify(data));
-
-}catch(error){
-loading.textContent='خطا در اتصال به سرور';
+function addChatMessage(text, isError = false) {
+  const item = document.createElement("div");
+  item.className = "chat-message" + (isError ? " chat-error" : "");
+  item.textContent = text;
+  chatMessages.appendChild(item);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+  return item;
 }
 
-box.scrollTop=box.scrollHeight;
+async function yasharSend() {
+  const message = chatInput.value.trim();
+
+  if (!message || sendButton.disabled) return;
+
+  let adminKey = sessionStorage.getItem("yashar_admin_key");
+
+  if (!adminKey) {
+    adminKey = prompt("رمز مدیریت ربات را وارد کنید:");
+
+    if (!adminKey) return;
+
+    adminKey = adminKey.trim();
+
+    if (!adminKey) return;
+
+    sessionStorage.setItem("yashar_admin_key", adminKey);
+  }
+
+  addChatMessage("شما: " + message);
+
+  chatInput.value = "";
+  sendButton.disabled = true;
+
+  const loading = addChatMessage("مدیر هوشمند در حال پاسخگویی...");
+
+  try {
+    const response = await fetch(YASHAR_WORKER + "/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Admin-Key": adminKey
+      },
+      body: JSON.stringify({
+        message: message
+      })
+    });
+
+    const rawText = await response.text();
+
+    let data;
+
+    try {
+      data = JSON.parse(rawText);
+    } catch {
+      data = null;
+    }
+
+    if (response.status === 401 || response.status === 403) {
+      sessionStorage.removeItem("yashar_admin_key");
+      loading.textContent =
+        "دسترسی تأیید نشد. رمز مدیریت را دوباره وارد کن.";
+      return;
+    }
+
+    if (!response.ok) {
+      loading.textContent =
+        "خطای سرور (" + response.status + "): " +
+        (rawText || "پاسخ خالی از سرور");
+      loading.classList.add("chat-error");
+      return;
+    }
+
+    if (!data) {
+      loading.textContent =
+        "پاسخ سرور قابل خواندن نیست: " + (rawText || "پاسخ خالی");
+      loading.classList.add("chat-error");
+      return;
+    }
+
+    const reply =
+      data.reply ||
+      data.answer ||
+      data.response ||
+      data.message ||
+      data.result;
+
+    if (typeof reply === "string" && reply.trim()) {
+      loading.textContent = "مدیر هوشمند: " + reply;
+    } else {
+      loading.textContent =
+        "سرور پاسخ متنی نفرستاد. پاسخ دریافتی: " +
+        JSON.stringify(data);
+    }
+
+  } catch (error) {
+    loading.textContent =
+      "خطا در اتصال: " + (error.message || "ارتباط با سرور برقرار نشد");
+
+    loading.classList.add("chat-error");
+
+  } finally {
+    sendButton.disabled = false;
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
 }
-</script></body>
+
+sendButton.addEventListener("click", yasharSend);
+
+chatInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    yasharSend();
+  }
+});
+</script>
+
+</body>
 </html>
